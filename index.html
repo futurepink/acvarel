@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5efe3">
+<title>Руслан & Алуа · 24.10.2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap');
+:root{--paper:#f7f0e3;--ink:#3e352d;--rose:#a86b72;--sage:#71815e;--line:#d9cbb5}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Montserrat,sans-serif;font-weight:300}
+button{font:inherit}
+#intro{height:100svh;min-height:680px;position:relative;overflow:hidden;background:#dce9e3}
+.scene{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease,transform 2.4s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.scene.active{opacity:1;transform:scale(1);z-index:2}
+.scene img{width:100%;height:100%;object-fit:cover;object-position:center}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(255,255,255,.02),rgba(50,40,30,.08));pointer-events:none}
+.bird{position:absolute;z-index:5;font-size:32px;filter:drop-shadow(0 2px 3px #fff8);animation:fly 8s linear infinite}
+.bird.b1{top:13%;left:-12%}.bird.b2{top:25%;left:-18%;animation-delay:2.3s;font-size:25px}
+@keyframes fly{0%{transform:translateX(0) translateY(0) rotate(-4deg);opacity:0}8%{opacity:1}50%{transform:translateX(58vw) translateY(-8vh) rotate(5deg)}92%{opacity:1}100%{transform:translateX(125vw) translateY(2vh) rotate(-3deg);opacity:0}}
+.scene.garden img,.scene.gate img{animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:scale(1.01) translateX(-.5%)}to{transform:scale(1.04) translateX(.5%)}}
+.water{position:absolute;bottom:0;left:0;right:0;height:18%;z-index:4;background:repeating-linear-gradient(0deg,transparent 0 14px,rgba(255,255,255,.13) 15px 17px);mix-blend-mode:screen;opacity:.65;animation:water 3s linear infinite}
+@keyframes water{to{background-position:0 42px}}
+.intro-text{position:absolute;z-index:7;top:8%;left:0;right:0;text-align:center;color:#493d33;text-shadow:0 1px 0 #fff9}
+.intro-text small{letter-spacing:.28em;font-size:10px}.intro-text h1{font:500 clamp(40px,11vw,76px)/.9 "Cormorant Garamond",serif;margin:12px 0}.intro-text p{letter-spacing:.18em;font-size:11px}
+.tap{position:absolute;z-index:8;bottom:4%;left:50%;transform:translateX(-50%);letter-spacing:.25em;font-size:10px;color:#665b50;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:translateX(-50%) translateY(5px)}}
+.sound{position:fixed;right:18px;bottom:18px;z-index:30;border:0;border-radius:50%;width:52px;height:52px;background:#9a8b68;color:white;font-size:20px;box-shadow:0 8px 20px #4a3a241f}
+main{display:none}.intro-done main{display:block}
+section{padding:80px 20px;position:relative;overflow:hidden}
+.container{max-width:980px;margin:auto}
+.hero{min-height:70svh;display:grid;place-items:center;text-align:center;background:
+radial-gradient(circle at 20% 20%,#fff9 0 2px,transparent 3px),
+radial-gradient(circle at 80% 70%,#fff8 0 2px,transparent 3px),var(--paper)}
+.eyebrow{letter-spacing:.3em;font-size:10px;color:#8a7b6b}
+h2{font:500 clamp(45px,12vw,86px)/.9 "Cormorant Garamond",serif;margin:14px 0;color:#3d342c}
+.hero p{letter-spacing:.15em;font-size:12px}.date{font:500 23px "Cormorant Garamond",serif;color:var(--rose)}
+.countdown{display:flex;justify-content:center;gap:22px;margin-top:35px;flex-wrap:wrap}.time b{font:500 42px "Cormorant Garamond",serif;display:block}.time span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#8a7b6b}
+.details{background:#eee7d9}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{padding:28px 16px;border:1px solid var(--line);background:#faf6ee;text-align:center}.card h3{font:500 28px "Cormorant Garamond",serif;margin:0 0 8px}.card p{font-size:11px;line-height:1.7}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gallery img{width:100%;aspect-ratio:1/1.12;object-fit:cover;display:block;filter:saturate(.88)}
+.place{text-align:center}.map{height:320px;border:0;width:100%;margin-top:25px;filter:grayscale(.15) sepia(.12)}
+.rsvp{background:#e7e2d4;text-align:center}.rsvp form{max-width:650px;margin:30px auto;display:grid;gap:12px}.rsvp input,.rsvp select,.rsvp textarea{border:1px solid #cfc2ae;background:#f8f3e9;padding:15px;font:300 12px Montserrat}.rsvp button{border:0;padding:16px;background:#8c775b;color:white;letter-spacing:.12em}.note{font-size:10px;color:#756a5c;line-height:1.7}
+.footer{text-align:center;padding:45px 20px;font:500 28px "Cormorant Garamond",serif}.footer small{display:block;font:300 9px Montserrat;letter-spacing:.25em;margin-top:8px}
+@media(max-width:650px){.cards{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}section{padding:65px 16px}.map{height:280px}.intro-text h1{font-size:47px}}
+</style>
+</head>
+<body>
+<div id="intro" aria-label="Анимация приглашения">
+  <div class="scene active"><img src="assets/envelope.jpg"></div>
+  <div class="scene garden"><img src="assets/garden.jpg"></div>
+  <div class="scene gate"><img src="assets/gate_closed.jpg"></div>
+  <div class="scene gate"><img src="assets/gate_open.jpg"></div>
+  <div class="scene"><img src="assets/couple.jpg"></div>
+  <div class="scene"><img src="assets/paper.jpg"></div>
+  <div class="scene"><img src="assets/save_date.jpg"></div>
+  <div class="bird b1">🕊️</div><div class="bird b2">🕊️</div><div class="water"></div>
+  <div class="intro-text"><small>SAVE THE DATE</small><h1>Руслан &amp; Алуа</h1><p>24 ОКТЯБРЯ 2026 · АЛМАТЫ</p></div>
+  <div class="tap">ЛИСТАЙ ВНИЗ ↓</div>
+</div>
+
+<button class="sound" id="sound" aria-label="Музыка">♫</button>
+<audio id="music" loop preload="none"><source src="music.mp3" type="audio/mpeg"></audio>
+
+<main>
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">МЫ ЖЕНИМСЯ</div>
+    <h2>Руслан &amp; Алуа</h2>
+    <div class="date">24 октября 2026 · Алматы</div>
+    <div class="countdown" id="countdown"></div>
+    <p style="margin-top:35px">Будем счастливы разделить этот день с вами</p>
+  </div>
+</section>
+
+<section class="details">
+<div class="container">
+  <div class="eyebrow">ДЕТАЛИ ДНЯ</div>
+  <h2>До встречи</h2>
+  <div class="cards">
+    <article class="card"><h3>Дата</h3><p>24 октября 2026<br>Суббота</p></article>
+    <article class="card"><h3>Церемония</h3><p>16:00<br>Сбор гостей</p></article>
+    <article class="card"><h3>Банкет</h3><p>17:00<br>Начало вечера</p></article>
+  </div>
+</div>
+</section>
+
+<section>
+<div class="container">
+  <div class="eyebrow">НАША ИСТОРИЯ</div>
+  <h2>Вместе</h2>
+  <div class="gallery">
+    <img src="assets/photo1.jpg" alt="Руслан и Алуа">
+    <img src="assets/photo2.jpg" alt="Руслан и Алуа">
+    <img src="assets/photo3.jpeg" alt="Руслан и Алуа">
+    <img src="assets/photo4.jpeg" alt="Руслан и Алуа">
+    <img src="assets/photo5.jpeg" alt="Руслан и Алуа">
+    <img src="assets/photo6.jpeg" alt="Руслан и Алуа">
+  </div>
+</div>
+</section>
+
+<section class="place">
+<div class="container">
+  <div class="eyebrow">МЕСТО</div>
+  <h2>Le Dome</h2>
+  <p>Алматы · банкетный зал</p>
+  <iframe class="map" loading="lazy" src="https://www.google.com/maps?q=Le%20Dome%20Almaty&output=embed"></iframe>
+</div>
+</section>
+
+<section class="rsvp" id="rsvp">
+<div class="container">
+  <div class="eyebrow">RSVP</div>
+  <h2>Вы с нами?</h2>
+  <p>Пожалуйста, ответьте до 1 октября 2026 года</p>
+  <form id="rsvpForm">
+    <input name="name" placeholder="Ваше имя" required>
+    <select name="answer" required><option value="">Выберите ответ</option><option>Приду</option><option>Не смогу прийти</option></select>
+    <input name="guests" type="number" min="1" max="10" placeholder="Количество гостей">
+    <textarea name="comment" rows="3" placeholder="Комментарий"></textarea>
+    <button type="submit">ОТПРАВИТЬ ОТВЕТ</button>
+  </form>
+  <div class="note">Ответы сохраняются в браузере этого устройства. Для настоящего общего списка гостей подключите Google Forms, Formspree или Apps Script.</div>
+</div>
+</section>
+<div class="footer">Руслан &amp; Алуа<small>24 · 10 · 2026</small></div>
+</main>
+
+<script>
+const scenes=[...document.querySelectorAll('.scene')];
+let i=0, started=false;
+function introStep(){
+  if(i<scenes.length-1){
+    scenes[i].classList.remove('active'); i++; scenes[i].classList.add('active');
+    setTimeout(introStep, 2400);
+  }else{
+    document.body.classList.add('intro-done');
+    setTimeout(()=>document.querySelector('main').scrollIntoView({behavior:'smooth'}),1800);
+  }
+}
+setTimeout(introStep,2500);
+
+const target=new Date('2026-10-24T16:00:00+05:00').getTime();
+function tick(){
+ const d=Math.max(0,target-Date.now()), days=Math.floor(d/864e5), hrs=Math.floor(d/36e5)%24, mins=Math.floor(d/6e4)%60, secs=Math.floor(d/1e3)%60;
+ document.getElementById('countdown').innerHTML=[['days',days,'дней'],['hours',hrs,'часов'],['mins',mins,'минут'],['secs',secs,'секунд']].map(x=>`<div class="time"><b>${String(x[1]).padStart(2,'0')}</b><span>${x[2]}</span></div>`).join('');
+}
+tick();setInterval(tick,1000);
+
+const audio=document.getElementById('music'), sound=document.getElementById('sound');
+sound.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();sound.textContent='❚❚'}catch(e){alert('Добавьте файл music.mp3 в папку сайта.')}}else{audio.pause();sound.textContent='♫'}});
+
+document.getElementById('rsvpForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const data=Object.fromEntries(new FormData(e.target));
+ localStorage.setItem('rsvp_ruslan_alua',JSON.stringify(data));
+ alert('Спасибо! Ваш ответ сохранён на этом устройстве.');
+ e.target.reset();
+});
+</script>
+</body>
+</html>
